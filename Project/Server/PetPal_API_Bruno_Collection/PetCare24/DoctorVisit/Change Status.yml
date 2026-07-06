@@ -5,7 +5,7 @@ info:
 
 http:
   method: PUT
-  url: "{{baseApi}}/doctor-visits/{{visitId}}/status"
+  url: "{{baseApi}}/doctor-visits/{{visitId}}/status/admin"
   body:
     type: json
     data: |-
@@ -14,7 +14,7 @@ http:
       }
   auth:
     type: bearer
-    token: "{{accessToken}}"
+    token: "{{adminToken}}"
 
 settings:
   encodeUrl: true

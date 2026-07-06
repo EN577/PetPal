@@ -5,14 +5,19 @@ info:
 
 http:
   method: POST
-  url: "{{baseApi}}/refresh?refreshToken=f3012c69-0f99-46bb-a677-348fac91581a"
-  params:
-    - name: refreshToken
-      value: f3012c69-0f99-46bb-a677-348fac91581a
-      type: query
-  auth:
-    type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuZXd1c2VyQHRlc3QuY29tIiwiaWF0IjoxNzc3NzMxNzU5LCJleHAiOjE3Nzc3MzI2NTl9.wAaYpd1ho5n1UxqTL2Y_UMKorrXDKvFBiuFKXUxjiMo
+  url: "{{baseApi}}/refresh"
+  body:
+    type: json
+    data: |-
+      {
+        "refreshToken": "{{refreshToken}}"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: 'bru.setEnvVar("accessToken", res.getBody().token, { persist: true }); bru.setEnvVar("refreshToken", res.getBody().refreshToken, { persist: true });'
 
 settings:
   encodeUrl: true

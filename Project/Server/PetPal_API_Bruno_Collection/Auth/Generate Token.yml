@@ -18,7 +18,7 @@ http:
 runtime:
   scripts:
     - type: after-response
-      code: 'bru.setEnvVar("accessToken", res.getBody().token, { persist: true });'
+      code: 'bru.setEnvVar("accessToken", res.getBody().token, { persist: true }); bru.setEnvVar("refreshToken", res.getBody().refreshToken, { persist: true });'
 
 settings:
   encodeUrl: true
