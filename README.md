@@ -2,6 +2,13 @@
   <img src="assets/logo.png" alt="PetPal logo" width="180"/>
 
   # PetPal
+
+![Java](https://img.shields.io/badge/Java-17-orange?style=flat-square)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.0.3-brightgreen?style=flat-square)
+![Flutter](https://img.shields.io/badge/Flutter-3.x-blue?style=flat-square)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Supabase-blue?style=flat-square)
+![License](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)
+
 </div>
 
 PetPal is an academic team project for pet owners and animal-care services. It combines a Flutter mobile application with a Spring Boot REST API and a PostgreSQL database. The backend and frontend are both first-class parts of the project: the mobile app provides the user experience, and the API owns authentication, business rules, and persistence.
