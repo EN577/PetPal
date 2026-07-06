@@ -1,11 +1,13 @@
 package org.pim.cc2526.petpal_api.controllers.auth;
 
+import jakarta.validation.Valid;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 import org.pim.cc2526.petpal_api.models.dto.auth.LoginRequest;
 import org.pim.cc2526.petpal_api.models.dto.auth.AuthResponse;
 import org.pim.cc2526.petpal_api.models.dto.auth.LogoutRequest;
+import org.pim.cc2526.petpal_api.models.dto.auth.RefreshTokenRequest;
 import org.pim.cc2526.petpal_api.models.dto.auth.RegisterRequest;
 import org.pim.cc2526.petpal_api.services.auth.AuthService;
 import org.springframework.http.ResponseEntity;
@@ -24,23 +26,28 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponse> authenticateUser(@RequestBody LoginRequest loginRequest) {
+    public ResponseEntity<AuthResponse> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
         return ResponseEntity.ok(authService.login(loginRequest));
     }
 
     @PostMapping("/register")
-    public ResponseEntity<AuthResponse> registerUser(@RequestBody RegisterRequest registerRequest) {
+    public ResponseEntity<AuthResponse> registerUser(@Valid @RequestBody RegisterRequest registerRequest) {
         return ResponseEntity.ok(authService.register(registerRequest));
     }
 
-    @PostMapping("/refresh")
-    public ResponseEntity<AuthResponse> refresh(@RequestParam String refreshToken) {
+    @PostMapping(value = "/refresh", params = "refreshToken")
+    public ResponseEntity<AuthResponse> refreshLegacy(@RequestParam String refreshToken) {
         return ResponseEntity.ok(authService.refreshToken(refreshToken));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
+        return ResponseEntity.ok(authService.refreshToken(request.refreshToken()));
     }
 
     @PostMapping("/logout")
     public ResponseEntity<String> logout(
-            @RequestBody LogoutRequest request,
+            @Valid @RequestBody LogoutRequest request,
             HttpServletRequest httpRequest,
             HttpServletResponse httpResponse
     ) {

@@ -1,10 +1,10 @@
 package org.pim.cc2526.petpal_api.models.dto.user;
 
-import org.pim.cc2526.petpal_api.models.entities.Role;
 import org.pim.cc2526.petpal_api.models.entities.User;
 
 import java.time.Instant;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 public record UserDTO (
         Long id,
@@ -12,7 +12,7 @@ public record UserDTO (
         String lastName,
         String email,
         Instant createdAt,
-        Set<Role> roles,
+        Set<String> roles,
         String image
 ) {
     public UserDTO (User user) {
@@ -22,7 +22,9 @@ public record UserDTO (
                 user.getLastName(),
                 user.getEmail(),
                 user.getCreatedAt(),
-                user.getRoles(),
+                user.getRoles().stream()
+                        .map(role -> role.getName())
+                        .collect(Collectors.toSet()),
                 user.getImage()
         );
     }
