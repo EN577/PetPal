@@ -299,7 +299,7 @@ SQL scripts are provided in the `/DB` directory:
 
 1. **Clone the repository**
    ```bash
-   git clone 
+   git clone https://github.com/EN577/PetPal.git
    cd petpal
    ```
 
