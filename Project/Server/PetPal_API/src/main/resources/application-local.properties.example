@@ -1,0 +1,12 @@
+spring.application.name=PetPal_API
+
+spring.datasource.url=jdbc:postgresql://localhost:5432/petpal?currentSchema=petpal_db
+spring.datasource.username=petpal
+spring.datasource.password=petpal_dev
+spring.datasource.driver-class-name=org.postgresql.Driver
+
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.default_schema=petpal_db
+
+app.jwt.secret=local-development-secret-change-before-sharing-1234567890
+app.jwt.expiration.ms=900000
