@@ -1,0 +1,27 @@
+info:
+  name: Update Article (ADMIN)
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: "{{baseApi}}/articles/4"
+  body:
+    type: json
+    data: |-
+      {
+        "title": "How to care for a rabbit (Updated)",
+        "summary": "Updated summary.",
+        "content": "## Updated Content\n\nNew information here...",
+        "coverImage": "https://xyz.supabase.co/storage/v1/object/public/articles/rabbit.jpg",
+        "animalTypeId": null
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

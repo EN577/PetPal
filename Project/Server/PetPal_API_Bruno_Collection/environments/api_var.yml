@@ -1,0 +1,28 @@
+name: api_var
+variables:
+  - name: baseApi
+    value: http://localhost:8080/api
+  - name: accessToken
+    value: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqYW5lLmRvZUBwZXRwYWwuY29tIiwiaWF0IjoxNzgwMTQ5NTc1LCJleHAiOjE3ODAxNTA0NzV9.fE9Hby8m0olYupqjq2ri7YfwvR4LqhqSbFroRUE50CM
+  - name: basePublic
+    value: http://localhost:8080/api/public
+  - name: adminToken
+    value: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhZG1pbkBwZXRwYWwuY29tIiwiaWF0IjoxNzgwMTQ3MDk4LCJleHAiOjE3ODAxNDc5OTh9.mm5HlCnpqoLBulIsqWcLBnFBgtwQfkVW5RUSNUcyXp8
+  - name: favoriteClinicId
+    value: "1"
+  - name: visitId
+    value: "8"
+  - name: caretakerVisitId
+    value: "12"
+  - name: productId
+    value: "1"
+  - name: cartItemId
+    value: "1"
+  - name: wishlistItemId
+    value: ""
+  - name: savedPaymentMethodId
+    value: ""
+  - name: adminProductId
+    value: "11"
+  - name: adminDoctorId
+    value: "6"

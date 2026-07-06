@@ -1,0 +1,31 @@
+info:
+  name: Book Visit
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/doctor-visits"
+  body:
+    type: json
+    data: |-
+      {
+          "doctorId": 1,
+          "petId": 3,
+          "visitDateTime": "2026-06-01T10:00:00Z",
+          "observation": "Routine checkup"
+        }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: 'bru.setEnvVar("visitId", res.getBody().id, { persist: true });'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

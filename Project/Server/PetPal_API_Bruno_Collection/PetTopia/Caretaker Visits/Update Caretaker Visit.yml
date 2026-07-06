@@ -1,0 +1,26 @@
+info:
+  name: Update Caretaker Visit
+  type: http
+  seq: 1
+
+http:
+  method: PUT
+  url: "{{baseApi}}/caretaker-visits/{{caretakerVisitId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "caretakerId": 1,
+        "petId": 1,
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-17"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

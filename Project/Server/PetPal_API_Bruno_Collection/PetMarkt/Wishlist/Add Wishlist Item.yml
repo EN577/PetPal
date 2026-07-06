@@ -1,0 +1,23 @@
+info:
+  name: Add Wishlist Item
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseApi}}/wishlist/items"
+  body:
+    type: json
+    data: |-
+      {
+        "productId": {{productId}}
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

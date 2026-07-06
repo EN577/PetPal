@@ -1,0 +1,17 @@
+info:
+  name: Remove Favorite Caretaker
+  type: http
+  seq: 1
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/favorites/caretakers/1"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

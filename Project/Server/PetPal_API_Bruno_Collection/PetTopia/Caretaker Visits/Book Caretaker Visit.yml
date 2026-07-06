@@ -1,0 +1,26 @@
+info:
+  name: Book Caretaker Visit
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/caretaker-visits"
+  body:
+    type: json
+    data: |-
+      {
+        "caretakerId": 2,
+        "petId": 3,
+        "startDate": "2026-06-01",
+        "endDate": "2026-06-07"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: Logout By Token
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseApi}}/logout"
+  body:
+    type: json
+    data: |-
+      {
+        "refreshToken": "f3012c69-0f99-46bb-a677-348fac91581a"
+      }
+  auth:
+    type: bearer
+    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuZXd1c2VyQHRlc3QuY29tIiwiaWF0IjoxNzc3NzMxMzM5LCJleHAiOjE3Nzc3MzIyMzl9.sbvrgl0vBfOSJ0ktW6_KbgmgjOus4tRI0eZDKW_W5is
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

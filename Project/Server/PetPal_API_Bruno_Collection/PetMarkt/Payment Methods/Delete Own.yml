@@ -1,0 +1,17 @@
+info:
+  name: Delete Own
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/payment-methods/own"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

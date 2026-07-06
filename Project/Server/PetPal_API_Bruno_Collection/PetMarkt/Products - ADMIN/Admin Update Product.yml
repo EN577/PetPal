@@ -1,0 +1,27 @@
+info:
+  name: Admin Update Product
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseApi}}/products/{{adminProductId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "productName": "Premium Cat Food 3kg — Updated",
+        "description": "Updated formula with added vitamins.",
+        "unitPrice": 21.99,
+        "stock": 60,
+        "categoryId": 1
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

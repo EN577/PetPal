@@ -1,0 +1,7 @@
+info:
+  name: Doctor - ADMIN
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit

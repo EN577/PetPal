@@ -1,0 +1,26 @@
+info:
+  name: Admin Create Product Invalid
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseApi}}/products"
+  body:
+    type: json
+    data: |-
+      {
+        "productName": "",
+        "unitPrice": -5.00,
+        "stock": -1,
+        "categoryId": null
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

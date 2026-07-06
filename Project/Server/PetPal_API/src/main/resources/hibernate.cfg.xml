@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+<hibernate-configuration>
+  <session-factory>
+    <property name="connection.url"/>
+    <property name="connection.driver_class"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Accommodation"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.AnimalKingdom"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.AnimalType"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Article"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.AuthToken"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Booking"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Breed"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.CaretakerType"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Caretaker"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Cart"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.CartItem"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Delivery"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.DeliveryStatus"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.DoctorVisit"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Doctor"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Favorite"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Order"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.OrdersProduct"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.PasswordResetToken"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.PaymentMethod"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Pet"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.ProductCategory"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Product"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Review"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Role"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.UserRole"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.User"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.VetClinic"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.Wishlist"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.WishlistItem"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.RefreshToken"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.FavoriteCaretaker"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.FavoriteClinic"/>
+      <mapping class="org.pim.cc2526.petpal_api.models.entities.CaretakerVisit"/>
+      <!-- <property name="connection.username"/> -->
+    <!-- <property name="connection.password"/> -->
+
+    <!-- DB schema will be updated if needed -->
+    <!-- <property name="hibernate.hbm2ddl.auto">update</property> -->
+  </session-factory>
+</hibernate-configuration>

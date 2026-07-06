@@ -1,0 +1,26 @@
+info:
+  name: Create Review Duplicate
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{baseApi}}/products/reviews"
+  body:
+    type: json
+    data: |-
+      {
+        "productId": {{productId}},
+        "reviewTitle": "Great product!",
+        "reviewText": "Really happy with this purchase, would buy again.",
+        "rating": 5
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

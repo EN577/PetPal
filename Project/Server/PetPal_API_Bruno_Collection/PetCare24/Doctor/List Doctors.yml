@@ -1,0 +1,15 @@
+info:
+  name: List Doctors
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseApi}}/doctors"
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

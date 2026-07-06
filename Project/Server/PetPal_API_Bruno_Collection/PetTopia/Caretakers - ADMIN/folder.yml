@@ -1,0 +1,7 @@
+info:
+  name: Caretakers - ADMIN
+  type: folder
+  seq: 4
+
+request:
+  auth: inherit

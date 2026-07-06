@@ -1,0 +1,17 @@
+info:
+  name: Admin Delete Doctor
+  type: http
+  seq: 3
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/doctors/{{adminDoctorId}}"
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

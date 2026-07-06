@@ -1,0 +1,19 @@
+info:
+  name: List Doctors By Clinic
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: "{{baseApi}}/doctors?clinicId=1"
+  params:
+    - name: clinicId
+      value: "1"
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

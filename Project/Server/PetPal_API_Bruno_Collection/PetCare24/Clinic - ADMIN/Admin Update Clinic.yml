@@ -1,0 +1,30 @@
+info:
+  name: Admin Update Clinic
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{baseApi}}/vet-clinics/2"
+  body:
+    type: json
+    data: |-
+      {
+        "clinicName": "PetPal Veterinary Center — Updated",
+        "address": "Calle Mayor 12",
+        "city": "Murcia",
+        "phoneNumber": "+34600000001",
+        "email": "updated@petpalvet.com",
+        "latitude": 37.9922,
+        "longitude": -1.1307,
+        "coverImage": null
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

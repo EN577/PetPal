@@ -1,0 +1,25 @@
+info:
+  name: Update Pet
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseApi}}/pets/3"
+  body:
+    type: json
+    data: |2-
+        {
+          "name": "Buddy Updated",
+          "breedId": 2,
+          "dateOfBirth": "2021-03-15"
+        }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,23 @@
+info:
+  name: Change Status
+  type: http
+  seq: 7
+
+http:
+  method: PUT
+  url: "{{baseApi}}/doctor-visits/{{visitId}}/status"
+  body:
+    type: json
+    data: |-
+      {
+        "status": "COMPLETED"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

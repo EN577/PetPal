@@ -1,0 +1,33 @@
+info:
+  name: Create Order New Card
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseApi}}/orders"
+  body:
+    type: json
+    data: |-
+      {
+        "address": "Calle Mayor 12",
+        "country": "Spain",
+        "postalCode": "30001",
+        "paymentInfo": {
+          "type": "CREDIT_CARD",
+          "cardholderName": "John Doe",
+          "cardNumber": "4111111111111111",
+          "expiry": "12/27",
+          "cvv": "123",
+          "saveMethod": true
+        }
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

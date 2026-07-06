@@ -1,0 +1,31 @@
+info:
+  name: Update Visit
+  type: http
+  seq: 5
+
+http:
+  method: GET
+  url: "{{baseApi}}/doctor-visits/{{visitId}}"
+  body:
+    type: json
+    data: |2-
+        {
+          "doctorId": 1,
+          "petId": 1,
+          "visitDateTime": "2026-06-15T14:00:00Z",
+          "observation": "Rescheduled - follow up visit"
+        }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  variables:
+    - name: visitId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

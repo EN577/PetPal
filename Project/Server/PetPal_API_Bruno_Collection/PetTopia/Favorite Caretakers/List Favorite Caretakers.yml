@@ -1,0 +1,17 @@
+info:
+  name: List Favorite Caretakers
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{baseApi}}/favorites/caretakers"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

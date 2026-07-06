@@ -1,0 +1,27 @@
+info:
+  name: Admin Create Product
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/products"
+  body:
+    type: json
+    data: |-
+      {
+        "productName": "Premium Cat Food 3kg",
+        "description": "High-protein dry food formulated for adult cats.",
+        "unitPrice": 18.99,
+        "stock": 75,
+        "categoryId": 1
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,30 @@
+info:
+  name: Admin Update Caretaker
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseApi}}/caretakers/3"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Maria",
+        "lastName": "Lopez",
+        "phoneNumber": "+34611222444",
+        "email": "maria.updated@petpal.com",
+        "address": "Calle Sol 10, Murcia",
+        "typeId": 1,
+        "description": "Updated description for Maria Lopez.",
+        "caretakerTitle": "Senior Dog Sitter"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,22 @@
+info:
+  name: Cancel Visit
+  type: http
+  seq: 6
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/doctor-visits/{{visitId}}"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  variables:
+    - name: visitId
+      value: "1"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

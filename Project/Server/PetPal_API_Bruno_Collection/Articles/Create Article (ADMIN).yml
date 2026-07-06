@@ -1,0 +1,27 @@
+info:
+  name: Create Article (ADMIN)
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/articles"
+  body:
+    type: json
+    data: |
+      {
+        "title": "How to care for a rabbit",
+        "summary": "Rabbits need more space than you think.",
+        "content": "## Introduction\n\nRabbits are social animals that need...",
+        "coverImage": "https://xyz.supabase.co/storage/v1/object/public/articles/rabbit.jpg",
+        "animalTypeId": null
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

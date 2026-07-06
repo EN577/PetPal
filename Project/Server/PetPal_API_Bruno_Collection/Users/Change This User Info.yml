@@ -1,0 +1,25 @@
+info:
+  name: Change This User Info
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{baseApi}}/users/self"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Jane",
+        "lastName": "Doe 2",
+        "email": "jane.doe@petpal.com"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

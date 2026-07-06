@@ -1,0 +1,27 @@
+info:
+  name: Generate Token
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/login"
+  body:
+    type: json
+    data: |-
+      {
+        "email": "jane.doe@petpal.com",
+        "password": "Password2!"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: 'bru.setEnvVar("accessToken", res.getBody().token, { persist: true });'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

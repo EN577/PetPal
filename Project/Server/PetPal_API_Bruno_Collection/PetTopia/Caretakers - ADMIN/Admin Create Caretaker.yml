@@ -1,0 +1,30 @@
+info:
+  name: Admin Create Caretaker
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/caretakers"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Maria",
+        "lastName": "Lopez",
+        "phoneNumber": "+34611222333",
+        "email": "maria.lopez@petpal.com",
+        "address": "Calle Luna 5, Murcia",
+        "typeId": 1,
+        "description": "Experienced pet caretaker with 5 years of practice.",
+        "caretakerTitle": "Professional Dog Sitter"
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

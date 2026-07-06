@@ -1,0 +1,17 @@
+info:
+  name: Get This User
+  type: http
+  seq: 3
+
+http:
+  method: GET
+  url: "{{baseApi}}/users/self"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

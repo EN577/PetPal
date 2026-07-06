@@ -1,0 +1,26 @@
+info:
+  name: Admin Create Caretaker Invalid
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseApi}}/caretakers"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "",
+        "lastName": "",
+        "typeId": null,
+        "caretakerTitle": ""
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

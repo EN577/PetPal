@@ -1,0 +1,25 @@
+info:
+  name: Admin Create Doctor
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseApi}}/doctors"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Elena",
+        "lastName": "Torres",
+        "clinicId": 1
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

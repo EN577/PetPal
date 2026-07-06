@@ -1,0 +1,25 @@
+info:
+  name: Admin Update Doctor
+  type: http
+  seq: 2
+
+http:
+  method: PUT
+  url: "{{baseApi}}/doctors/{{adminDoctorId}}"
+  body:
+    type: json
+    data: |-
+      {
+        "firstName": "Elena",
+        "lastName": "Torres Ruiz",
+        "clinicId": 2
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

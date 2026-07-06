@@ -1,0 +1,28 @@
+info:
+  name: Add Favorite Clinic
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseApi}}/favorites/clinics"
+  body:
+    type: json
+    data: |-
+      {
+        "clinicId": 1
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+runtime:
+  scripts:
+    - type: after-response
+      code: 'bru.setEnvVar("favoriteClinicId", res.getBody().id, { persist: true });'
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

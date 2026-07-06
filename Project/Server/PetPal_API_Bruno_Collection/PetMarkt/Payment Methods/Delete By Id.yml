@@ -1,0 +1,17 @@
+info:
+  name: Delete By Id
+  type: http
+  seq: 2
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/payment-methods/10"
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

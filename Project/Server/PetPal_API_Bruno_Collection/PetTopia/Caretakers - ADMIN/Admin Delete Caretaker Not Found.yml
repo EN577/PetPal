@@ -1,0 +1,17 @@
+info:
+  name: Admin Delete Caretaker Not Found
+  type: http
+  seq: 4
+
+http:
+  method: DELETE
+  url: "{{baseApi}}/caretakers/999999"
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

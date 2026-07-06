@@ -1,0 +1,32 @@
+info:
+  name: Create Order With Empty Cart
+  type: http
+  seq: 5
+
+http:
+  method: POST
+  url: "{{baseApi}}/orders"
+  body:
+    type: json
+    data: |-
+      {
+        "address": "Calle Mayor 12",
+        "country": "Spain",
+        "postalCode": "30001",
+        "paymentInfo": {
+          "type": "CREDIT_CARD",
+          "cardholderName": "John Doe",
+          "cardNumber": "4111111111111111",
+          "expiry": "12/27",
+          "cvv": "123",
+          "saveMethod": false
+        }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

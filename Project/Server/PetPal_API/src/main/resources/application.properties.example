@@ -1,0 +1,12 @@
+spring.application.name=PetPal_API
+
+spring.datasource.username=
+spring.datasource.password=
+spring.datasource.driver-class-name=org.postgresql.Driver
+spring.datasource.url=
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+spring.jpa.properties.hibernate.default_schema=petpal_db
+
+# JWT Config
+app.jwt.secret=
+app.jwt.expiration.ms=900000

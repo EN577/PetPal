@@ -1,0 +1,26 @@
+info:
+  name: Create Order Saved Payment Method
+  type: http
+  seq: 4
+
+http:
+  method: POST
+  url: "{{baseApi}}/cart/items"
+  body:
+    type: json
+    data: |-
+      {
+        "address": "Calle Mayor 12",
+        "country": "Spain",
+        "postalCode": "30001",
+        "paymentMethodId": {{savedPaymentMethodId}}
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

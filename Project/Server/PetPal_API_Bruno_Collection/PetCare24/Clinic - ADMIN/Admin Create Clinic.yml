@@ -1,0 +1,30 @@
+info:
+  name: Admin Create Clinic
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{baseApi}}/vet-clinics"
+  body:
+    type: json
+    data: |-
+      {
+        "clinicName": "PetPal Veterinary Center",
+        "address": "Calle Mayor 12",
+        "city": "Murcia",
+        "phoneNumber": "+34600000000",
+        "email": "contact@petpalvet.com",
+        "latitude": 37.9922,
+        "longitude": -1.1307,
+        "coverImage": null
+      }
+  auth:
+    type: bearer
+    token: "{{adminToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
