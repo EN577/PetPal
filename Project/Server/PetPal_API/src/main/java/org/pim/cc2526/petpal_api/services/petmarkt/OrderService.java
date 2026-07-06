@@ -15,13 +15,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
-import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
-import java.util.Objects;
+import java.util.Map;
 
 @Service
 @RequiredArgsConstructor
@@ -40,6 +39,7 @@ public class OrderService {
     private final DeliveryRepository deliveryRepo;
     private final OrderMapper mapper;
     private final UserRepository userRepository;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
 
     public OrderResponseDto getOwn(Long userId, Long orderId) {
@@ -64,7 +64,7 @@ public class OrderService {
                 .orElseThrow(() -> new NotFoundException("Cart not found"));
         List<CartItem> items = cartItemRepo.findAllByCartId(cart.getId());
         if (items.isEmpty())
-            throw new IllegalStateException("Cart is empty");
+            throw new IllegalArgumentException("Cart is empty");
 
         validatePaymentRequest(userId, req);
 
@@ -122,8 +122,11 @@ public class OrderService {
             line.setUnitPrice(product.getUnitPrice());
             ordersProductRepo.save(line);
 
-            product.setStock(product.getStock() - item.getQuantity());
-            productRepo.save(product);
+            int updated = productRepo.decreaseStockIfAvailable(product.getId(), item.getQuantity());
+            if (updated == 0) {
+                throw new IllegalArgumentException(
+                        "Insufficient stock for: " + product.getProductName());
+            }
         }
 
         cartItemRepo.deleteAllByCartId(cart.getId());
@@ -194,15 +197,20 @@ public class OrderService {
     }
 
     private String buildMaskedDetails(PaymentInfoDto info) {
-        return switch (info.getType().toUpperCase()) {
-            case CREDIT_CARD -> String.format(
-                    "{\"last4\":\"%s\",\"brand\":\"CARD\",\"expiry\":\"%s\",\"cardholderName\":\"%s\"}",
-                    info.getCardNumber().substring(12),
-                    info.getExpiry(),
-                    info.getCardholderName()
+        Map<String, String> details = switch (info.getType().toUpperCase()) {
+            case CREDIT_CARD -> Map.of(
+                    "last4", info.getCardNumber().substring(12),
+                    "brand", "CARD",
+                    "expiry", info.getExpiry(),
+                    "cardholderName", info.getCardholderName()
             );
-            case PAYPAL -> String.format("{\"email\":\"%s\"}", info.getPaypalEmail());
-            default -> "{}";
+            case PAYPAL -> Map.of("email", info.getPaypalEmail());
+            default -> Map.of();
         };
+        try {
+            return objectMapper.writeValueAsString(details);
+        } catch (Exception ex) {
+            throw new IllegalStateException("Could not serialize payment details");
+        }
     }
 }

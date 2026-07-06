@@ -94,4 +94,13 @@ public class CaretakerVisitController {
     ) {
         return ResponseEntity.ok(visitService.updateStatus(id, status, principal.getId()));
     }
+
+    @PutMapping("/{id}/status/admin")
+    @PreAuthorize("hasRole('ADMIN')")
+    public ResponseEntity<CaretakerVisitResponseDto> updateStatusAsAdmin(
+            @PathVariable Long id,
+            @RequestBody @Valid StatusChangeRequestDto status
+    ) {
+        return ResponseEntity.ok(visitService.updateStatusAsAdmin(id, status));
+    }
 }

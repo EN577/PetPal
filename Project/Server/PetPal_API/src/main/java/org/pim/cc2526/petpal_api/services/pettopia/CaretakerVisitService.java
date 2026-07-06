@@ -98,7 +98,26 @@ public class CaretakerVisitService {
     public CaretakerVisitResponseDto updateStatus(Long id, @NotNull StatusChangeRequestDto status, Long userId) {
         CaretakerVisit visit = findOrThrow(id);
         checkOwner(userId, visit);
+        String statusText = validateStatus(status);
 
+        if (statusText.equals(Consts.VISIT_STATUS_COMPLETED)
+                || statusText.equals(Consts.VISIT_STATUS_SCHEDULED)) {
+            throw new AccessDeniedException("Only admin can set visit status to " + statusText);
+        }
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    public CaretakerVisitResponseDto updateStatusAsAdmin(Long id, @NotNull StatusChangeRequestDto status) {
+        CaretakerVisit visit = findOrThrow(id);
+        String statusText = validateStatus(status);
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    private String validateStatus(StatusChangeRequestDto status) {
         String statusText = status.getStatus().toUpperCase();
 
         if (!(statusText.equals(Consts.VISIT_STATUS_PENDING)
@@ -107,8 +126,7 @@ public class CaretakerVisitService {
                 || statusText.equals(Consts.VISIT_STATUS_SCHEDULED))) {
             throw new IllegalArgumentException("Invalid status: " + statusText);
         }
-        visit.setStatus(statusText);
-        return mapper.toResponse(visitRepo.save(visit));
+        return statusText;
     }
 
     private CaretakerVisit findOrThrow(Long id) {
