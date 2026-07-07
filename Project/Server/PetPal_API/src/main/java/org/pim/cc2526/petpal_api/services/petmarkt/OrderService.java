@@ -39,7 +39,7 @@ public class OrderService {
     private final DeliveryRepository deliveryRepo;
     private final OrderMapper mapper;
     private final UserRepository userRepository;
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper;
 
 
     public OrderResponseDto getOwn(Long userId, Long orderId) {

@@ -60,7 +60,8 @@ class OrderServiceTest {
             deliveryStatusRepo,
             deliveryRepo,
             mapper,
-            userRepository
+            userRepository,
+            new ObjectMapper()
     );
 
     @Test
