@@ -5,7 +5,7 @@ services:
     environment:
       POSTGRES_DB: petpal
       POSTGRES_USER: petpal
-      POSTGRES_PASSWORD: petpal_dev
+      POSTGRES_PASSWORD: petpal
     ports:
       - "5432:5432"
     volumes:

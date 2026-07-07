@@ -2,7 +2,7 @@ spring.application.name=PetPal_API
 
 spring.datasource.url=jdbc:postgresql://localhost:5432/petpal?currentSchema=petpal_db
 spring.datasource.username=petpal
-spring.datasource.password=petpal_dev
+spring.datasource.password=petpal
 spring.datasource.driver-class-name=org.postgresql.Driver
 
 spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect

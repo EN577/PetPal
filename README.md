@@ -135,9 +135,9 @@ flutter pub get
 flutter run
 ```
 
-For emulator or device testing, point the app's API base URL at the running backend. Android emulators usually reach the host machine at `http://10.0.2.2:8080/api`; physical devices need the host machine's LAN address.
+The mobile client is included as part of the academic team project. Public mobile builds should not include privileged storage credentials inside the app bundle.
 
-Image uploads need a secure storage flow. Public mobile builds should not ship privileged storage credentials inside the app bundle.
+Image uploads need a secure storage flow before public distribution.
 
 ## API Collection
 
@@ -154,6 +154,8 @@ Use the `api_var` environment. Run the login requests first so Bruno fills `acce
   "refreshToken": "{{refreshToken}}"
 }
 ```
+
+The backend still accepts the legacy refresh-token query parameter used by the original mobile client. New API clients should use the JSON request body.
 
 ## Database
 
@@ -224,12 +226,29 @@ Expected status families:
 - Generated OpenAPI documentation is deferred until Spring Boot 4 compatibility is confirmed.
 - Automated CI covers backend tests; Flutter verification is documented for local runs.
 
-## Authors And Contributors
+## Authors & Contributions
 
-| Contributor | Main areas |
-| --- | --- |
-| Chiril Climenco, [GitHub](https://github.com/EN577), [LinkedIn](https://www.linkedin.com/in/chiril-climenco-32ab8b275/) | Backend API, database, authentication, integrations, repository packaging |
-| Ivan Said Nazi Garcia, [GitHub](https://github.com/Porticon007), [LinkedIn](https://www.linkedin.com/in/iv%C3%A1n-said-nazi-garc%C3%ADa-6a13552a5/) | Flutter mobile app, UI implementation, client-side feature integration |
+This was an academic team project. The repository contains both the Spring Boot backend and the Flutter mobile client.
+
+### Chiril Climenco — Backend & Database
+
+- Spring Boot REST API
+- PostgreSQL schema and seed scripts
+- JWT authentication and refresh token flow
+- Role-based access control
+- User-owned resource checks
+- PetMarkt backend flows: cart, orders, reviews, and payment method snapshots
+- Project documentation and repository maintenance
+- [GitHub](https://github.com/EN577), [LinkedIn](https://www.linkedin.com/in/chiril-climenco-32ab8b275/)
+
+### Ivan Said Nazi Garcia — Mobile Frontend
+
+- Flutter mobile application
+- Feature-based UI screens
+- Provider-based state management
+- API integration from the mobile client
+- App navigation and visual design
+- [GitHub](https://github.com/Porticon007), [LinkedIn](https://www.linkedin.com/in/iv%C3%A1n-said-nazi-garc%C3%ADa-6a13552a5/)
 
 ## License
 
