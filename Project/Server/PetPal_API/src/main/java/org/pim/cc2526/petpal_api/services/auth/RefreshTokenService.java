@@ -2,10 +2,10 @@ package org.pim.cc2526.petpal_api.services.auth;
 
 import lombok.RequiredArgsConstructor;
 import org.pim.cc2526.petpal_api.exceptions.ExpiredException;
-import org.pim.cc2526.petpal_api.exceptions.NotFoundException;
 import org.pim.cc2526.petpal_api.models.entities.RefreshToken;
 import org.pim.cc2526.petpal_api.models.entities.User;
 import org.pim.cc2526.petpal_api.models.repositories.RefreshTokenRepository;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,7 +35,7 @@ public class RefreshTokenService {
     @Transactional
     public RefreshToken verifyRefreshToken(String token) {
         RefreshToken refreshToken = refreshTokenRepository.findByToken(token)
-                .orElseThrow(() -> new NotFoundException("Refresh token not found"));
+                .orElseThrow(() -> new BadCredentialsException("Invalid refresh token"));
 
         if (refreshToken.getExpiryDate().isBefore(Instant.now())) {
             refreshTokenRepository.delete(refreshToken);

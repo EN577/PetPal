@@ -8,7 +8,7 @@ http:
   url: "{{baseApi}}/protected"
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJqb2huQHRlc3QuY29tIiwiaWF0IjoxNzc3MTUxMzAyLCJleHAiOjE3NzcxNTIyMDJ9.0j7eubDF5WjpL8mM0P0ed9lZlVrvC98dYdcLo9L9lTk
+    token: "{{accessToken}}"
 
 settings:
   encodeUrl: true

@@ -51,7 +51,10 @@ public class CartService {
 
         if (existing.isPresent()) {
             CartItem item = existing.get();
-            item.setQuantity(item.getQuantity() + req.getQuantity());
+            int newQuantity = item.getQuantity() + req.getQuantity();
+            if (product.getStock() < newQuantity)
+                throw new IllegalArgumentException("Insufficient stock");
+            item.setQuantity(newQuantity);
             cartItemRepo.save(item);
         } else {
             CartItem item = new CartItem();

@@ -8,7 +8,7 @@ http:
   url: "{{baseApi}}/logout-all"
   auth:
     type: bearer
-    token: eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJuZXd1c2VyQHRlc3QuY29tIiwiaWF0IjoxNzc3NzMyMDEwLCJleHAiOjE3Nzc3MzI5MTB9.9FTJgleXjzUYCsVr1_opyDKlQDxr95xvNcH_tGiCGtY
+    token: "{{accessToken}}"
 
 settings:
   encodeUrl: true

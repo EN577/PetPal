@@ -11,9 +11,14 @@ http:
     data: |-
       {
         "email": "newuser@test.com",
-        "password": "pass123"
+        "password": "Password1!"
       }
   auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: 'bru.setEnvVar("accessToken", res.getBody().token, { persist: true }); bru.setEnvVar("refreshToken", res.getBody().refreshToken, { persist: true });'
 
 settings:
   encodeUrl: true

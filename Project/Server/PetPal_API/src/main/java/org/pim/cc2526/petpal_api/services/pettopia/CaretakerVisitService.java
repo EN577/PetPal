@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.pim.cc2526.petpal_api.exceptions.NotFoundException;
 import org.pim.cc2526.petpal_api.models.dto.StatusChangeRequestDto;
-import org.pim.cc2526.petpal_api.models.dto.petcare24.doctor_visit.DoctorVisitResponseDto;
 import org.pim.cc2526.petpal_api.models.dto.pettopia.caretaker_visit.CaretakerVisitRequestDto;
 import org.pim.cc2526.petpal_api.models.dto.pettopia.caretaker_visit.CaretakerVisitResponseDto;
 import org.pim.cc2526.petpal_api.models.entities.*;
@@ -98,7 +97,26 @@ public class CaretakerVisitService {
     public CaretakerVisitResponseDto updateStatus(Long id, @NotNull StatusChangeRequestDto status, Long userId) {
         CaretakerVisit visit = findOrThrow(id);
         checkOwner(userId, visit);
+        String statusText = validateStatus(status);
 
+        if (statusText.equals(Consts.VISIT_STATUS_COMPLETED)
+                || statusText.equals(Consts.VISIT_STATUS_SCHEDULED)) {
+            throw new AccessDeniedException("Only admin can set visit status to " + statusText);
+        }
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    public CaretakerVisitResponseDto updateStatusAsAdmin(Long id, @NotNull StatusChangeRequestDto status) {
+        CaretakerVisit visit = findOrThrow(id);
+        String statusText = validateStatus(status);
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    private String validateStatus(StatusChangeRequestDto status) {
         String statusText = status.getStatus().toUpperCase();
 
         if (!(statusText.equals(Consts.VISIT_STATUS_PENDING)
@@ -107,8 +125,7 @@ public class CaretakerVisitService {
                 || statusText.equals(Consts.VISIT_STATUS_SCHEDULED))) {
             throw new IllegalArgumentException("Invalid status: " + statusText);
         }
-        visit.setStatus(statusText);
-        return mapper.toResponse(visitRepo.save(visit));
+        return statusText;
     }
 
     private CaretakerVisit findOrThrow(Long id) {

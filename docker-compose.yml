@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: petpal-postgres
+    environment:
+      POSTGRES_DB: petpal
+      POSTGRES_USER: petpal
+      POSTGRES_PASSWORD: petpal
+    ports:
+      - "5432:5432"
+    volumes:
+      - petpal-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U petpal -d petpal"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  petpal-postgres-data:

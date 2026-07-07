@@ -1,5 +1,6 @@
 package org.pim.cc2526.petpal_api.controllers.user;
 
+import jakarta.validation.Valid;
 import org.pim.cc2526.petpal_api.models.dto.auth.AuthResponse;
 import org.pim.cc2526.petpal_api.models.dto.user.ChangePasswordRequest;
 import org.pim.cc2526.petpal_api.models.dto.user.UpdateUserRequest;
@@ -50,12 +51,12 @@ public class UserController {
     }
 
     @PutMapping("/self")
-    public ResponseEntity<AuthResponse> updateSelf(@AuthenticationPrincipal CustomUserDetails principal, @RequestBody UpdateUserRequest updateUserRequest) {
+    public ResponseEntity<AuthResponse> updateSelf(@AuthenticationPrincipal CustomUserDetails principal, @Valid @RequestBody UpdateUserRequest updateUserRequest) {
         return ResponseEntity.ok(userService.updateUser(principal.getId(), updateUserRequest));
     }
 
     @PutMapping("/self/password")
-    public ResponseEntity<AuthResponse> updateSelfPassword(@AuthenticationPrincipal CustomUserDetails principal, @RequestBody ChangePasswordRequest changePasswordRequest) {
+    public ResponseEntity<AuthResponse> updateSelfPassword(@AuthenticationPrincipal CustomUserDetails principal, @Valid @RequestBody ChangePasswordRequest changePasswordRequest) {
         return ResponseEntity.ok(userService.changePassword(principal.getId(), changePasswordRequest));
     }
 

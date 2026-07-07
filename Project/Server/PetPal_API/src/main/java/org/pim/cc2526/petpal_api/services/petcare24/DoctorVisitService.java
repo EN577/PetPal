@@ -91,17 +91,35 @@ public class DoctorVisitService {
     public DoctorVisitResponseDto updateStatus(Long id, @NotNull StatusChangeRequestDto status, Long userId) {
         DoctorVisit visit = findOrThrow(id);
         checkOwner(userId, visit);
+        String statusText = validateStatus(status);
 
+        if (statusText.equals(Consts.VISIT_STATUS_COMPLETED)
+                || statusText.equals(Consts.VISIT_STATUS_SCHEDULED)) {
+            throw new AccessDeniedException("Only admin can set visit status to " + statusText);
+        }
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    public DoctorVisitResponseDto updateStatusAsAdmin(Long id, @NotNull StatusChangeRequestDto status) {
+        DoctorVisit visit = findOrThrow(id);
+        String statusText = validateStatus(status);
+
+        visit.setStatus(statusText);
+        return mapper.toResponse(visitRepo.save(visit));
+    }
+
+    private String validateStatus(StatusChangeRequestDto status) {
         String statusText = status.getStatus().toUpperCase();
 
         if (!(statusText.equals(Consts.VISIT_STATUS_PENDING)
         || statusText.equals(Consts.VISIT_STATUS_COMPLETED)
         || statusText.equals(Consts.VISIT_STATUS_CANCELLED)
-        || statusText.equals(Consts.VISIT_STATUS_SCHEDULED))) {
+                || statusText.equals(Consts.VISIT_STATUS_SCHEDULED))) {
             throw new IllegalArgumentException("Invalid status: " + statusText);
         }
-        visit.setStatus(statusText);
-        return mapper.toResponse(visitRepo.save(visit));
+        return statusText;
     }
 
     private DoctorVisit findOrThrow(Long id) {
