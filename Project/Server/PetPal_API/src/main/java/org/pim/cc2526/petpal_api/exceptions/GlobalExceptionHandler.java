@@ -112,7 +112,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ApiError> handleDataIntegrityViolation(DataIntegrityViolationException ex) {
         return ResponseEntity
                 .status(HttpStatus.BAD_REQUEST)
-                .body(new ApiError(HttpStatus.BAD_REQUEST.value(), ex.getMessage()));
+                .body(new ApiError(HttpStatus.BAD_REQUEST.value(), "Data integrity violation"));
     }
 
     @ExceptionHandler(HttpMediaTypeNotAcceptableException.class)

@@ -1,6 +1,7 @@
 package org.pim.cc2526.petpal_api.exceptions;
 
 import org.junit.jupiter.api.Test;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.access.AccessDeniedException;
@@ -63,6 +64,18 @@ class GlobalExceptionHandlerTest {
         assertThat(response.getBody()).isNotNull();
         assertThat(response.getBody().getStatus()).isEqualTo(400);
         assertThat(response.getBody().getMessage()).isEqualTo("email: Email is required");
+    }
+
+    @Test
+    void dataIntegrityViolationsDoNotExposeDatabaseMessage() {
+        var response = handler.handleDataIntegrityViolation(
+                new DataIntegrityViolationException("constraint petpal_db.users_email_key failed"));
+
+        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.BAD_REQUEST);
+        assertThat(response.getBody()).isNotNull();
+        assertThat(response.getBody().getStatus()).isEqualTo(400);
+        assertThat(response.getBody().getMessage()).isEqualTo("Data integrity violation");
+        assertThat(response.getBody().getMessage()).doesNotContain("users_email_key", "petpal_db");
     }
 
     @Test
