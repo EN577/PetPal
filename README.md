@@ -22,7 +22,7 @@ Project/
   Server/PetPal_API_Bruno_Collection/   Bruno API collection
   DB/                                   PostgreSQL schema and seed scripts
 assets/                                 Images used by repository documentation
-docs/                                   Additional backend notes
+docs/                                   Additional technical notes
 ```
 
 ## Features
@@ -73,7 +73,7 @@ PetPal follows a client-server architecture:
 5. Repositories persist data in PostgreSQL under the `petpal_db` schema.
 6. The API returns DTOs that the Flutter app maps into feature models and screens.
 
-Additional backend notes are available in:
+Additional technical notes are available in:
 
 - [docs/architecture.md](docs/architecture.md)
 - [docs/security.md](docs/security.md)
@@ -232,19 +232,17 @@ This was an academic team project. The repository contains both the Spring Boot 
 
 ### Chiril Climenco — Backend & Database
 
-- Spring Boot REST API
+- Spring Boot REST API and authentication flow
 - PostgreSQL schema and seed scripts
-- JWT authentication and refresh token flow
-- Role-based access control
-- User-owned resource checks
-- PetMarkt backend flows: cart, orders, reviews, and payment method snapshots
+- Role-based access control and user-owned resource checks
+- Backend support for cart, orders, reviews, and payment method snapshots
 - Project documentation and repository maintenance
 - [GitHub](https://github.com/EN577), [LinkedIn](https://www.linkedin.com/in/chiril-climenco-32ab8b275/)
 
 ### Ivan Said Nazi Garcia — Mobile Frontend
 
-- Flutter mobile application
-- Feature-based UI screens
+- Flutter mobile application and UI implementation
+- Feature screens for PetCare24, PetTopia, PetPalPedia, and PetMarkt
 - Provider-based state management
 - API integration from the mobile client
 - App navigation and visual design
