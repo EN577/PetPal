@@ -4,7 +4,6 @@ import jakarta.validation.constraints.NotNull;
 import lombok.RequiredArgsConstructor;
 import org.pim.cc2526.petpal_api.exceptions.NotFoundException;
 import org.pim.cc2526.petpal_api.models.dto.StatusChangeRequestDto;
-import org.pim.cc2526.petpal_api.models.dto.petcare24.doctor_visit.DoctorVisitResponseDto;
 import org.pim.cc2526.petpal_api.models.dto.pettopia.caretaker_visit.CaretakerVisitRequestDto;
 import org.pim.cc2526.petpal_api.models.dto.pettopia.caretaker_visit.CaretakerVisitResponseDto;
 import org.pim.cc2526.petpal_api.models.entities.*;
