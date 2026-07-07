@@ -13,6 +13,7 @@ import org.pim.cc2526.petpal_api.services.auth.AuthService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -35,14 +36,16 @@ public class AuthController {
         return ResponseEntity.ok(authService.register(registerRequest));
     }
 
-    @PostMapping(value = "/refresh", params = "refreshToken")
-    public ResponseEntity<AuthResponse> refreshLegacy(@RequestParam String refreshToken) {
-        return ResponseEntity.ok(authService.refreshToken(refreshToken));
-    }
-
     @PostMapping("/refresh")
-    public ResponseEntity<AuthResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
-        return ResponseEntity.ok(authService.refreshToken(request.refreshToken()));
+    public ResponseEntity<AuthResponse> refresh(
+            @Valid @RequestBody(required = false) RefreshTokenRequest request,
+            @RequestParam(required = false) String refreshToken
+    ) {
+        String effectiveToken = request != null ? request.refreshToken() : refreshToken;
+        if (!StringUtils.hasText(effectiveToken)) {
+            throw new IllegalArgumentException("Refresh token is required");
+        }
+        return ResponseEntity.ok(authService.refreshToken(effectiveToken));
     }
 
     @PostMapping("/logout")
