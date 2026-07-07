@@ -87,6 +87,8 @@ Prerequisites:
 - Docker Desktop or another Docker Compose runtime
 - Optional: `psql` if you prefer running SQL scripts outside Docker
 
+### Windows PowerShell
+
 From the repository root:
 
 ```powershell
@@ -116,6 +118,40 @@ Run the backend:
 cd Project\Server\PetPal_API
 .\mvnw.cmd spring-boot:run -Dspring-boot.run.profiles=local
 ```
+
+### macOS / Linux Bash
+
+From the repository root:
+
+```bash
+docker compose up -d db
+docker compose exec db psql -U petpal -d petpal -c "CREATE SCHEMA IF NOT EXISTS petpal_db;"
+cat Project/DB/PetPal_DB_CREATE.sql | docker compose exec -T db psql -U petpal -d petpal
+```
+
+Optional seed data:
+
+```bash
+cat Project/DB/PetPal_DB_SEED.sql | docker compose exec -T db psql -U petpal -d petpal
+```
+
+Before importing seed data, replace any password-hash placeholders in the SQL with real BCrypt hashes.
+
+Create a local Spring profile file:
+
+```bash
+cp Project/Server/PetPal_API/src/main/resources/application-local.properties.example \
+   Project/Server/PetPal_API/src/main/resources/application-local.properties
+```
+
+Run the backend:
+
+```bash
+cd Project/Server/PetPal_API
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+```
+
+If `./mvnw` is not executable on macOS/Linux, run `chmod +x mvnw` inside `Project/Server/PetPal_API`.
 
 The API is available at `http://localhost:8080/api`.
 
