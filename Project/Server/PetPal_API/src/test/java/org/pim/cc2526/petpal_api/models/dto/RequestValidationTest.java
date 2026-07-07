@@ -59,4 +59,19 @@ class RequestValidationTest {
                 .extracting(v -> v.getPropertyPath().toString())
                 .contains("oldPassword", "newPassword");
     }
+
+    @Test
+    void passwordsRejectValuesLongerThanBcryptLimit() {
+        var registerViolations = validator.validate(
+                new RegisterRequest("ana@example.com", "x".repeat(73), "Ana", "Garcia"));
+        var changePasswordViolations = validator.validate(
+                new ChangePasswordRequest("old-password", "x".repeat(73)));
+
+        assertThat(registerViolations)
+                .extracting(v -> v.getPropertyPath().toString())
+                .containsExactly("password");
+        assertThat(changePasswordViolations)
+                .extracting(v -> v.getPropertyPath().toString())
+                .containsExactly("newPassword");
+    }
 }
